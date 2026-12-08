@@ -84,7 +84,9 @@ need the sampler.
 
 ## References
 
-- Lyu et al. (2023). https://doi.org/10.1061/AJRUA6.RUENG-935
+- Lyu et al. (2023). *Data-Driven Development of Three-Dimensional Subsurface Models from Sparse
+  Measurements Using Bayesian Compressive Sampling: A Benchmarking Study*.
+  https://doi.org/10.1061/AJRUA6.RUENG-935
 - Wang et al. (2025). *Bayesian Compressive Sensing for Site Characterization*. CRC Press.
   https://doi.org/10.1201/9781003381235
 
