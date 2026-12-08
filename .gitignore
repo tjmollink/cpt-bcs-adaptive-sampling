@@ -4,5 +4,5 @@ results*/
 output/
 *.log
 
-# not yet public, see README
+# not public, see README
 cptbcs/mcmc.py

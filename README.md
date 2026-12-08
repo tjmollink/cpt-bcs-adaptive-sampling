@@ -16,7 +16,7 @@ synthetic random fields, where the true settlement is known.
 |---|---|---|
 | `config.py` | all parameter values | Tables 3.1, 3.2 |
 | `cptbcs/field.py` | random field, stresses, CPT extraction | 3.1 |
-| `cptbcs/mcmc.py` | DCT basis and Gibbs sampler | 2.4, 3.2 |
+| `cptbcs/mcmc.py` | DCT basis and Gibbs sampler (not included, see below) | 2.4, 3.2 |
 | `cptbcs/bcs.py` | BCS reconstruction, truncation $T_2$ | 3.2 |
 | `cptbcs/settlement.py` | settlement model, $\mathrm{COV}_S$ | 3.3 |
 | `cptbcs/strategies.py` | the four placement strategies | 3.4 |
@@ -60,13 +60,31 @@ python scripts/statistics.py   # output/numbers.txt and output/tables/
 python scripts/figures.py      # output/figures/
 ```
 
+## MCMC-BCS sampler
+
+The sampler `cptbcs/mcmc.py` is not included in this repository. It is adapted from a BCS
+library that is not publicly available. A public implementation of BCS is the ASSD-BCS
+software package:
+https://sites.google.com/site/yuwangcityu/software-download/bayesian-compressive-samplingsensing-bcs
+
+To run the code, `cptbcs/mcmc.py` must provide two functions:
+
+- `dct_basis(n)`: the (n, n) orthonormal DCT-II basis, one mode per column;
+- `mcmc_sample_kron(A1, A2h, Y, nburn, lag, nb)`: posterior samples of the DCT weights with
+  shape (T2, T1, nb), using the Kronecker block-diagonal Gibbs sampler described in
+  Section 2.4.4 and Appendix B of the thesis.
+
+The scripts in `scripts/` only read stored results and do not need the sampler, except
+`workflow_figures.py`.
+
+## References
+
+- Lyu et al. (2023). https://doi.org/10.1061/AJRUA6.RUENG-935
+- Wang et al. (2025). *Bayesian Compressive Sensing for Site Characterization*. CRC Press.
+
 ## Acknowledgement
 
-`cptbcs/mcmc.py` is adapted from the BCS code provided by Z. Guan (TU Delft), which follows
-Wang et al. (2025), *Bayesian Compressive Sensing for Site Characterization*, CRC Press.
-
-`cptbcs/mcmc.py` is not yet included in this repository and will be added shortly. Until then,
-the code cannot be run.
+The sampler used in the thesis was adapted from BCS code provided by Z. Guan (TU Delft).
 
 ## Licence
 
