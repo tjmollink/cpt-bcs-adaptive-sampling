@@ -86,6 +86,7 @@ need the sampler.
 
 - Lyu et al. (2023). https://doi.org/10.1061/AJRUA6.RUENG-935
 - Wang et al. (2025). *Bayesian Compressive Sensing for Site Characterization*. CRC Press.
+  https://doi.org/10.1201/9781003381235
 
 ## Acknowledgement
 
