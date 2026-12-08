@@ -37,28 +37,33 @@ are: random (`random`), widest gap (`sequential_midpoint`), integrated uncertain
 ```bash
 conda env create -f environment.yml
 conda activate cpt-bcs
-
-python run_batch.py --seeds 1 --strategies integrated_variance   # test run, about 10 min
 ```
 
-The batch results are not included, because of their size. To recreate them
-(about 7 hours per batch on a laptop):
-
-```bash
-python run_batch.py                                    # results/
-python run_batch.py --delta-h 30  --out results_dh30   # Section 4.5
-python run_batch.py --delta-h 120 --out results_dh120
-python run_batch.py --t2-fixed 9  --out results_t2fix9  # Section 5.4
-python run_batch.py --t2-fixed 18 --out results_t2fix18
-```
-
-Each run is seeded from (site, strategy), so results can be reproduced with the same package
-versions. An interrupted batch can be restarted; finished runs are skipped. Then:
+The batch results used in the thesis are attached to the
+[v1.0 release](https://github.com/tjmollink/cpt-bcs-adaptive-sampling/releases/tag/v1.0)
+as five zip files (about 230 MB each). Unzip them in this folder, which gives `results/`
+(delta_h = 60 m), `results_dh30/`, `results_dh120/` (Section 4.5), `results_t2fix9/` and
+`results_t2fix18/` (Section 5.4). Each folder has one `.npz` file per strategy and site.
+Then:
 
 ```bash
 python scripts/statistics.py   # output/numbers.txt and output/tables/
 python scripts/figures.py      # output/figures/
 ```
+
+To recreate the results, the sampler must be added first (see below). One batch takes
+about 7 hours on a laptop:
+
+```bash
+python run_batch.py                                    # results/
+python run_batch.py --delta-h 30  --out results_dh30
+python run_batch.py --delta-h 120 --out results_dh120
+python run_batch.py --t2-fixed 9  --out results_t2fix9
+python run_batch.py --t2-fixed 18 --out results_t2fix18
+```
+
+Each run is seeded from (site, strategy), so results can be reproduced with the same package
+versions. An interrupted batch can be restarted; finished runs are skipped.
 
 ## MCMC-BCS sampler
 
@@ -74,8 +79,8 @@ To run the code, `cptbcs/mcmc.py` must provide two functions:
   shape (T2, T1, nb), using the Kronecker block-diagonal Gibbs sampler described in
   Section 2.4.4 and Appendix B of the thesis.
 
-The scripts in `scripts/` only read stored results and do not need the sampler, except
-`workflow_figures.py`.
+`scripts/statistics.py` and `scripts/figures.py` only read the stored results and do not
+need the sampler.
 
 ## References
 
